@@ -220,6 +220,11 @@ See the git log for details at http://github.com/libffi/libffi.
           the stack helper dependencies in EM_JS_DEPS (#1019).
         Emit subsections_via_symbols on Apple platforms, enabling
           linker dead-stripping of unused code (#1017).
+        Fix a heap use-after-free in the Darwin trampoline-table closure
+          allocator: ffi_closure_free bumped a non-head table to the
+          front of the list without unlinking it first, corrupting the
+          list once a process used more than one table (over 1024 live
+          closures) on Apple Silicon (CWE-416, GHSA-23hx-9rxv-9qfp).
         Reject x86-64 System V vector types whose calling convention is
           undefined -- sub-8-byte vectors and the single-element
           <1 x double>, where GCC and Clang disagree -- with
@@ -227,6 +232,12 @@ See the git log for details at http://github.com/libffi/libffi.
           type confusion where <1 x double> f(long) stored the return
           value through the caller's integer argument (CWE-843/CWE-787,
           GHSA-5pc3-hr6f-q3mm).
+        Fix s390x closures receiving a 128-bit integer argument: the
+          closure helper had no SINT128/UINT128 case, so it left that
+          argument's value pointer uninitialized and read every later
+          argument from a shifted slot.  Pass them by reference like
+          complex types, matching the call side (CWE-824/CWE-908,
+          GHSA-wf8m-qr3x-cch4).
 
     3.8.0 August-8-2026
         Add FFI_TYPE_VECTOR (SIMD) type support with libffi-computed
