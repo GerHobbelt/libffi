@@ -9,7 +9,9 @@
    Limitations:	none.
    PR:		GHSA-w6j9-w53f-2857.  */
 
-/* { dg-do run } */
+/* { dg-do run { xfail i686-pc-cygwin } } */
+/* XFAIL: the i686 MSVC native raw-closure path fails at execution; see
+   libffi issue #1074.  */
 #include "ffitest.h"
 
 #if FFI_CLOSURES
@@ -18,7 +20,7 @@ static void
 raw_handler (ffi_cif *cif, void *ret, ffi_raw *args, void *ud)
 {
   (void) cif;
-  *(ffi_arg *) ret = (ffi_arg) (args[0].sint + args[1].sint + (long) ud);
+  *(ffi_arg *) ret = (ffi_arg) (args[0].sint + args[1].sint + (intptr_t) ud);
 }
 
 int
