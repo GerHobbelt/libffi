@@ -15,7 +15,8 @@ EXTRA_DIST = config/default.exp emscripten/build.sh emscripten/conftest.py \
 	libffi.call/align_stdcall.c libffi.call/bpo_38748.c libffi.call/call.exp \
 	libffi.call/closure_raw.c libffi.call/closure_raw_struct.c \
 	libffi.call/closure_thiscall_fastcall_pop.c \
-	libffi.call/err_bad_typedef.c libffi.call/err_vector_unsupported.c \
+	libffi.call/err_bad_size.c libffi.call/err_bad_typedef.c \
+	libffi.call/err_vector_unsupported.c \
 	libffi.call/ffitest.h libffi.call/float.c \
 	libffi.call/float1.c libffi.call/float2.c libffi.call/float3.c \
 	libffi.call/float4.c libffi.call/float_va.c libffi.call/i128-1.c \
@@ -40,7 +41,7 @@ EXTRA_DIST = config/default.exp emscripten/build.sh emscripten/conftest.py \
 	libffi.call/struct9.c libffi.call/struct_by_value_2.c libffi.call/struct_by_value_3.c \
 	libffi.call/struct_by_value_3f.c libffi.call/struct_by_value_4.c libffi.call/struct_by_value_4f.c \
 	libffi.call/struct_by_value_big.c libffi.call/struct_by_value_small.c libffi.call/struct_return_2H.c \
-	libffi.call/raw_call.c libffi.call/struct_double_spill.c libffi.call/struct_int_float.c libffi.call/struct_stack_small.c libffi.call/longjmp.c \
+	libffi.call/raw_call.c libffi.call/struct_double_spill.c libffi.call/struct_ret_discard.c libffi.call/struct_int_float.c libffi.call/struct_stack_small.c libffi.call/longjmp.c \
 	libffi.call/struct_overaligned.c \
 	libffi.call/struct_return_8H.c libffi.call/uninitialized.c libffi.call/va_1.c \
 	libffi.call/va_2.c libffi.call/va_3.c libffi.call/va_struct1.c \
@@ -83,13 +84,13 @@ EXTRA_DIST = config/default.exp emscripten/build.sh emscripten/conftest.py \
 	libffi.closures/stret_medium.c libffi.closures/stret_medium2.c libffi.closures/testclosure.c \
 	libffi.closures/unwindtest.cc libffi.closures/unwindtest_ffi_call.cc libffi.complex/cls_align_complex.inc \
 	libffi.complex/cls_align_complex_double.c libffi.complex/cls_align_complex_float.c libffi.complex/cls_align_complex_longdouble.c \
-	libffi.complex/cls_complex.inc libffi.complex/cls_complex_double.c libffi.complex/cls_complex_float.c \
+	libffi.complex/cls_complex.inc libffi.complex/cls_complex_double.c libffi.complex/cls_complex_float.c libffi.complex/cls_complex_int.c \
 	libffi.complex/cls_complex_longdouble.c libffi.complex/cls_complex_psave.c libffi.complex/cls_complex_struct.inc libffi.complex/cls_complex_struct_double.c \
 	libffi.complex/cls_complex_struct_float.c libffi.complex/cls_complex_struct_longdouble.c libffi.complex/cls_complex_va.inc \
 	libffi.complex/cls_complex_va_double.c libffi.complex/cls_complex_va_float.c libffi.complex/cls_complex_va_longdouble.c \
 	libffi.complex/complex.exp libffi.complex/complex.inc libffi.complex/complex_defs_double.inc \
 	libffi.complex/complex_defs_float.inc libffi.complex/complex_defs_longdouble.inc libffi.complex/complex_double.c \
-	libffi.complex/complex_float.c libffi.complex/complex_i128.c libffi.complex/complex_int.c libffi.complex/complex_int_small.c libffi.complex/complex_longdouble.c \
+	libffi.complex/complex_float.c libffi.complex/complex_last_reg.c libffi.complex/complex_i128.c libffi.complex/complex_int.c libffi.complex/complex_int_small.c libffi.complex/complex_longdouble.c \
 	libffi.complex/complex_longdouble_abi.c libffi.complex/complex_regs.inc libffi.complex/complex_regs_double.c \
 	libffi.complex/complex_regs_float.c libffi.complex/complex_regs_longdouble.c \
 	libffi.complex/ffitest.h libffi.complex/many_complex.inc libffi.complex/many_complex_double.c \
