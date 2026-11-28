@@ -203,6 +203,41 @@ History
 
 See the git log for details at http://github.com/libffi/libffi.
 
+    TBD
+        x86-64: reject vector types under the Win64 ABIs (FFI_WIN64,
+          FFI_GNUW64, FFI_EFI64) on non-Windows builds with
+          FFI_BAD_TYPEDEF, as documented.  Since 3.8.0 they were accepted;
+          a closure returning a vector of 64 bytes or more overwrote its
+          own return address, and ffi_call aborted.
+        CRIS: reject vector types, and abort on complex types, in the
+          port's own ffi_prep_cif_core, as the generic one does.  A
+          closure returning a vector overflowed its 8-byte result slot.
+        aarch64: reserve enough argument space for by-value structs
+          larger than 16 bytes mixed with 16-byte-aligned stack
+          arguments such as __int128.  The copy of one struct could
+          overwrite the spilled pointer to another, so the callee read
+          it from an address taken from the argument data.
+        Pass by-value aggregates aligned beyond the stack alignment
+          correctly.  ffi_call placed them by aligning addresses in an
+          area sized by aligning offsets, so on x86-64, ARM, MIPS and
+          m88k the copy could run past the area over ffi_call's own
+          frame, and on AArch64 a later struct copy could land below it;
+          the callee also read the argument from the wrong place.  x86-64
+          now aligns the area like a compiled caller, ARM uses the AAPCS
+          member alignment, MIPS and m88k cap the alignment at what the
+          ABI uses, and x86-64, MIPS and m88k closures read arguments
+          where callers put them.  MIPS N32/N64 aligns argument offsets,
+          not addresses, as the compiler does.
+        powerpc64 ELFv2: closures no longer assume the caller allocated
+          a parameter save area when floating-point arguments run out of
+          FPRs but still fit in registers (structs of floats, _Complex).
+          The closure entry stored r3-r10 over the caller's frame,
+          including its saved return address.
+        RISC-V, LoongArch: pass a struct holding a single float or double
+          by the integer convention once the FP argument registers are
+          used up, as the psABI requires.  It was stored past the end of
+          the saved FP registers, over integer arguments and beyond.
+
     3.8.1 November-14-2026
         Improve ABI conformance and test coverage for complex-number
           calls, closures, and small aggregates across ARM, x86, PowerPC,
